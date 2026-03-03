@@ -25,3 +25,18 @@ ENV/
 
 # OS
 .DS_Store
+# macOS
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# Vector DB / local indexes
+chroma_db/
+*.sqlite3
+*.bin
