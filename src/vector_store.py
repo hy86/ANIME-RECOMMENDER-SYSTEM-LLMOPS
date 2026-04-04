@@ -1,4 +1,4 @@
-from langchain.text_splitter import CharacterTextSplitter
+from langchain_text_splitters import CharacterTextSplitter
 from langchain_community.vectorstores import Chroma
 from langchain_community.document_loaders.csv_loader import CSVLoader
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -25,7 +25,6 @@ class VectorStoresBuilder:
         texts = splitter.split_documents(data)
 
         db = Chroma.from_documents(texts, self.embedding, persist_directory=self.persist_dir)
-        db.persist()
 
     def load_vector_store(self):
         return Chroma(persist_directory=self.persist_dir, embedding_function = self.embedding)
